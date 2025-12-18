@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineDrop - Ссылки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5),
+                        inset 0 1px 0 rgba(255,255,255,0.3);
+            animation: float 3s ease-in-out infinite, 
+                       glow 2s ease-in-out infinite alternate,
+                       breathe 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76,175,80,0.3), transparent 70%);
+            filter: blur(30px);
+            opacity: 0.5;
+            z-index: -2;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(3deg); }
+            50% { transform: translateY(-8px) rotate(0deg); }
+            75% { transform: translateY(-12px) rotate(-3deg); }
+        }
+
+        @keyframes glow {
+            from { 
+                box-shadow: 0 8px 32px rgba(0,0,0,0.5),
+                           inset 0 1px 0 rgba(255,255,255,0.3),
+                           0 0 40px rgba(76,175,80,0.4);
+            }
+            to { 
+                box-shadow: 0 8px 40px rgba(0,0,0,0.6),
+                           inset 0 1px 0 rgba(255,255,255,0.4),
+                           0 0 80px rgba(33,150,243,0.6);
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: slideIn 0.8s ease-out 0.3s both, textGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(76,175,80,0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(76,175,80,0.5), 0 0 40px rgba(76,175,80,0.3); }
+            50% { text-shadow: 0 0 30px rgba(33,150,243,0.6), 0 0 60px rgba(33,150,243,0.4); }
+        }
+
+        .verified {
+            color: #4CAF50;
+            font-size: 24px;
+            animation: spin 4s linear infinite, bounce 2s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(76,175,80,0.8));
+        }
+
+        @keyframes spin {
+            0%, 90% { transform: rotate(0deg) scale(1); }
+            92% { transform: rotate(20deg) scale(1.2); }
+            94% { transform: rotate(-10deg) scale(1.1); }
+            96% { transform: rotate(10deg) scale(1.15); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeIn 1.2s ease-out 0.7s both;
+        }
+
+        .link-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+            backdrop-filter: blur(10px);
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76,175,80,0.4), transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .link-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .link-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255,255,255,0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .link-btn:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(76,175,80,0.5);
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 
+                        0 0 30px rgba(76,175,80,0.4),
+                        inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .link-btn:active {
+            transform: translateY(-3px) scale(1.01);
+            transition: all 0.1s ease;
+        }
+
+        .link-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: rgba(76,175,80,0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3),
+                        inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .link-icon img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .link-icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .link-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #4CAF50, #2196F3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            filter: blur(8px);
+        }
+
+        .link-btn:hover .link-icon {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 8px 20px rgba(76,175,80,0.5),
+                        inset 0 1px 0 rgba(255,255,255,0.3);
+            border-color: rgba(76,175,80,0.5);
+        }
+
+        .link-btn:hover .link-icon::after {
+            opacity: 1;
+            animation: iconPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .link-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover .link-title {
+            transform: translateX(5px);
+            color: #4CAF50;
+            text-shadow: 0 0 10px rgba(76,175,80,0.5);
+        }
+
+        .arrow {
+            opacity: 0.5;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 24px;
+            position: relative;
+        }
+
+        .arrow::after {
+            content: '›';
+            position: absolute;
+            left: -10px;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .link-btn:hover .arrow {
+            opacity: 1;
+            transform: translateX(8px);
+            color: #4CAF50;
+            filter: drop-shadow(0 0 5px rgba(76,175,80,0.8));
+        }
+
+        .link-btn:hover .arrow::after {
+            opacity: 0.5;
+            left: -15px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .link-btn {
+                padding: 15px 18px;
+            }
+
+            .link-icon {
+                width: 42px;
+                height: 42px;
+            }
+
+            .link-title {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="https://i.postimg.cc/yYdqJVSZ/1000101304.webp" alt="MineDrop">
+            </div>
+            <h1 class="title">
+                ⛏️ MINEDROP <span class="verified">✅</span>
+            </h1>
+            <p class="description">
+                Если хочешь играть в игру из Tik Tok нужно нажать на 3 точки в углу и выбрать «Открыть в браузере»
+            </p>
+        </div>
+
+        <div class="links">
+            <a href="https://1wrytn.com/?open=register&p=mhkx" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <div class="link-icon">
+                    <img src="https://i.postimg.cc/yYdqJVSZ/1000101304.webp" alt="MineDrop">
+                </div>
+                <div class="link-content">
+                    <div class="link-title">ИГРАТЬ MINEDROP</div>
+                </div>
+                <span class="arrow">›</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
